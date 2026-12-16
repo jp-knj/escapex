@@ -10,7 +10,7 @@ test('ESM contract: every entry rejects non-primitive strings without coercion',
 	const hostile = { [Symbol.toPrimitive]() { coerced = true; throw new Error('coerced'); } };
 	for (const [name, operation] of [['escape', 'escape'], ['escapeHTML', 'escape'],
 		['escapeText', 'escapeText'], ['escapeAttribute', 'escapeAttribute'],
-		['unescape', 'unescape'], ['unescapeHTML', 'unescape']]) {
+		['unescape', 'unescape'], ['unescapeHTML', 'unescape'], ['unescapeAttribute', 'unescapeAttribute']]) {
 		for (const value of [undefined, null, 0, true, 1n, Symbol(), {}, [], new String('&'), hostile]) {
 			assert.throws(() => api[name](value), { name: 'TypeError', message: `${operation} expects a primitive string` }, name);
 		}
@@ -94,4 +94,11 @@ test('ESM contract: decoding is case-sensitive, exact, and single-pass', () => {
 		'&#x26;', '&#X26;', '&#x3c;', '&#13;', '&#10;', '&#３８;', '&am\0p;',
 	]) assert.equal(api.unescape(input), input, `unsupported reference ${JSON.stringify(input)}`);
 	assert.equal(api.unescape(''), '');
+});
+
+test('ESM contract: attribute decoding restores only exact CR and LF references once', () => {
+	assert.equal(api.unescapeAttribute('&#13;&#10;&amp;#13;&#38;#10;&#10;&#13;'), '\r\n&#13;&#10;\n\r');
+	for (const input of ['&#10', '&#13', '&#010;', '&#013;', '&#11;', '&#12;', '&#xA;', '&#xD;']) {
+		assert.equal(api.unescapeAttribute(input), input);
+	}
 });

@@ -26,6 +26,8 @@ test('installed usage examples: API contracts, SSR, SSG, double escaping and Was
 assert.equal(escapeHTML('A < B & "quoted"'), 'A &lt; B &amp; &quot;quoted&quot;');
 assert.equal(escapeText('A < B & "quoted"'), 'A &lt; B &amp; "quoted"');
 assert.equal(escapeAttribute('one\\r\\ntwo'), 'one&#13;&#10;two');
+assert.equal(unescapeAttribute('one&#13;&#10;two'), 'one\\r\\ntwo');
+assert.equal(unescapeAttribute('&amp;#10;'), '&#10;');
 assert.equal(unescapeHTML('&amp;lt;'), '&lt;');`);
 	const expected = '<article title="Say &quot;hello&quot;&#13;&#10;Next line"><h2>Tea &amp; &lt;toast&gt;</h2></article>';
 	run(renderer + `\nimport assert from 'node:assert/strict'; assert.equal(html, ${JSON.stringify(expected)});`);

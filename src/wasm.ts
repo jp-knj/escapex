@@ -1,3 +1,5 @@
+import { decodeAttributeLineBreaks } from './unescape.ts';
+
 interface WasmExports {
 	memory: WebAssembly.Memory;
 	reserve_input(length: number): number;
@@ -66,6 +68,11 @@ export function escapeAttribute(value: string): string {
 /** Decodes one layer of supported HTML references. Call init first. */
 export function unescapeHTML(value: string): string {
 	return transform(value, 'unescape', ENCODED);
+}
+
+/** Decodes one layer of HTML references including CR and LF from escapeAttribute. Call init first. */
+export function unescapeAttribute(value: string): string {
+	return unescapeHTML(decodeAttributeLineBreaks(value));
 }
 
 export { escapeHTML as escape, unescapeHTML as unescape };

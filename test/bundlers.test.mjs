@@ -41,15 +41,16 @@ test('packed declarations resolve in Bundler and NodeNext modes', async () => {
 	for (const mode of ['Bundler', 'NodeNext']) {
 		const file = join(fixture.consumer, `${mode}.mts`);
 		await writeFile(file, `
-import { escape, unescape, escapeHTML, unescapeHTML, escapeText, escapeAttribute } from '${packageName}';
+import { escape, unescape, escapeHTML, unescapeHTML, escapeText, escapeAttribute, unescapeAttribute } from '${packageName}';
 import { init, escape as wasmEscape, unescape as wasmUnescape,
-  escapeText as wasmText, escapeAttribute as wasmAttribute } from '${packageName}/wasm';
+  escapeText as wasmText, escapeAttribute as wasmAttribute, unescapeAttribute as wasmUnescapeAttribute } from '${packageName}/wasm';
 import { escape as nativeEscape, escapeHTML as nativeHTML, unescape as nativeUnescape,
-  unescapeHTML as nativeUnescapeHTML, escapeText as nativeText, escapeAttribute as nativeAttribute } from '${packageName}/native';
+  unescapeHTML as nativeUnescapeHTML, escapeText as nativeText, escapeAttribute as nativeAttribute,
+  unescapeAttribute as nativeUnescapeAttribute } from '${packageName}/native';
 const ready: Promise<void> = init(new Uint8Array());
-for (const fn of [escape, unescape, escapeHTML, unescapeHTML, escapeText, escapeAttribute,
-  wasmEscape, wasmUnescape, wasmText, wasmAttribute,
-  nativeEscape, nativeHTML, nativeUnescape, nativeUnescapeHTML, nativeText, nativeAttribute]) {
+for (const fn of [escape, unescape, escapeHTML, unescapeHTML, escapeText, escapeAttribute, unescapeAttribute,
+  wasmEscape, wasmUnescape, wasmText, wasmAttribute, wasmUnescapeAttribute,
+  nativeEscape, nativeHTML, nativeUnescape, nativeUnescapeHTML, nativeText, nativeAttribute, nativeUnescapeAttribute]) {
   const result: string = fn('&');
   // @ts-expect-error Only primitive strings are accepted.
   fn(123);
