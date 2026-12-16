@@ -37,7 +37,7 @@ try {
 		assert(packed.files.some(file => file.path === `escape_html.${target.id}.node`), `Missing binary: ${target.id}`);
 		report.native.push(size(packed));
 	}
-	for (const name of ['all', 'escape', 'escapeHTML', 'escapeText', 'escapeAttribute', 'unescape', 'unescapeHTML']) {
+	for (const name of ['all', 'escape', 'escapeHTML', 'escapeText', 'escapeAttribute', 'unescape', 'unescapeHTML', 'unescapeAttribute']) {
 		const entry = join(fixture.consumer, 'size.mjs');
 		await writeFile(entry, `export ${name === 'all' ? '*' : `{ ${name} }`} from '${metadata.name}';\n`);
 		const bundle = await rolldown({ input: entry, platform: 'browser' });

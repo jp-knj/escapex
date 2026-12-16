@@ -5,11 +5,13 @@ the same synchronous string functions. Every entry supports ESM imports and
 TypeScript. Node.js 22 or newer is required for Node consumers.
 
 ```js
-import { escapeHTML, escapeText, escapeAttribute, unescapeHTML } from 'escapex';
+import { escapeHTML, escapeText, escapeAttribute, unescapeHTML, unescapeAttribute } from 'escapex';
 
 escapeHTML('A < B & "quoted"'); // 'A &lt; B &amp; &quot;quoted&quot;'
 escapeText('A < B & "quoted"'); // 'A &lt; B &amp; "quoted"'
 escapeAttribute('one\r\ntwo'); // 'one&#13;&#10;two'
+unescapeAttribute('one&#13;&#10;two'); // 'one\r\ntwo'
+unescapeAttribute('&amp;#10;'); // '&#10;' (a literal reference)
 unescapeHTML('&amp;lt;'); // '&lt;' (one decoding pass)
 ```
 
@@ -19,6 +21,7 @@ unescapeHTML('&amp;lt;'); // '&lt;' (one decoding pass)
 | `escapeText` | Escape `&`, `<`, `>` for HTML text nodes. |
 | `escapeAttribute` | Escape the five HTML characters and CR/LF for quoted plain attribute values. |
 | `unescape`, `unescapeHTML` | Decode `&amp;`, `&#38;`, `&lt;`, `&#60;`, `&gt;`, `&#62;`, `&apos;`, `&#39;`, `&quot;`, `&#34;` once. These names are aliases. |
+| `unescapeAttribute` | Decode one layer of the same references plus `&#13;` (CR) and `&#10;` (LF). |
 
 Only primitive strings are accepted; other values throw `TypeError`. Unknown
 references are preserved. All implementations preserve every other JavaScript

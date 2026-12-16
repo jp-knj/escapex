@@ -27,6 +27,7 @@ const html = `<p title="${escapeAttribute(label)}">${escapeText(title)}</p>`;
 Use `escapeText` for HTML text and `escapeAttribute` inside quoted plain
 attributes. `escape` / `escapeHTML` escape all five HTML characters;
 `unescape` / `unescapeHTML` decode the ten supported references once.
+`unescapeAttribute` also restores the CR and LF encoded by `escapeAttribute`.
 Other UTF-16 code units, including lone surrogates, are preserved.
 
 If a template engine or framework already escapes interpolated values, pass

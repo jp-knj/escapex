@@ -2,6 +2,8 @@
 
 ## escapex 0.0.1 (release candidate)
 
+- Add `unescapeAttribute` to restore quoted attribute values, including CR and LF,
+  across the JavaScript, Wasm and native entries.
 - Native installation now requires `npm install escapex escapex-native` with
   matching versions. `escapex` alone includes JS/Wasm without platform binaries.
   The `escapex/native` import and synchronous API are unchanged.

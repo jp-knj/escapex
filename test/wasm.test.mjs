@@ -12,6 +12,7 @@ for (const variant of ['scalar', 'optimized']) {
 		const api = await import(url);
 		assert.throws(() => api.escapeHTML('&'), /init/);
 		assert.throws(() => api.unescape('&amp;'), /init/);
+		assert.throws(() => api.unescapeAttribute('&#10;'), /init/);
 		assert.throws(() => api.escapeText('plain'), /init/);
 		assert.throws(() => api.escapeAttribute(''), /init/);
 		await assert.rejects(api.init(new Uint8Array([0])), WebAssembly.CompileError);

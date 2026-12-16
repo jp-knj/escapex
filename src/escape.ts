@@ -33,9 +33,13 @@ const ATTRIBUTE_ENTITIES: string[] = [
 	'', '', '', '', '', '', '', '', '', '', '', '', '&lt;', '', '&gt;',
 ];
 
+export function assertString(value: unknown, operation: string): asserts value is string {
+	if (typeof value !== 'string') throw new TypeError(operation + ' expects a primitive string');
+}
+
 /** Escapes &, <, >, ', and " in a primitive string for HTML text or quoted attributes. */
 export function escapeHTML(value: string): string {
-	if (typeof value !== 'string') throw new TypeError('escape expects a primitive string');
+	assertString(value, 'escape');
 	ESCAPABLE.lastIndex = 0;
 	if (!ESCAPABLE.test(value)) return value;
 	if (value.length >= 128) return escapeMatchedHTML(value, ESCAPABLE.lastIndex - 1);
@@ -111,7 +115,7 @@ function escapeMatchedHTML(value: string, firstMatch: number): string {
 
 /** Escapes &, < and > for HTML text nodes. Not for script/style contents. */
 export function escapeText(value: string): string {
-	if (typeof value !== 'string') throw new TypeError('escapeText expects a primitive string');
+	assertString(value, 'escapeText');
 	return encode(value, TEXT, TEXT_ENTITIES, 0);
 }
 
@@ -120,7 +124,7 @@ export function escapeText(value: string): string {
  * plain attribute values. Does not validate URLs, CSS or event handlers.
  */
 export function escapeAttribute(value: string): string {
-	if (typeof value !== 'string') throw new TypeError('escapeAttribute expects a primitive string');
+	assertString(value, 'escapeAttribute');
 	return encode(value, ATTRIBUTE, ATTRIBUTE_ENTITIES, 3);
 }
 

@@ -4,6 +4,7 @@ import { nativePlatform } from './native-platform.ts';
 import { detectLinuxLibc } from './native-libc.ts';
 import { loadNativeBinding } from './native-loader.ts';
 import { HTML_ENTITIES } from './escape.ts';
+import { decodeAttributeLineBreaks } from './unescape.ts';
 import { escapeHTML as escapeShortHTML, escapeText as escapeShortText,
 	escapeAttribute as escapeShortAttribute, unescapeHTML as unescapeShortHTML } from './index.ts';
 
@@ -71,6 +72,11 @@ export function escapeAttribute(value: string): string {
 export function unescapeHTML(value: string): string {
 	if (typeof value !== 'string' || value.length < NATIVE_MIN_LENGTH) return unescapeShortHTML(value);
 	return ENCODED.test(value) ? binding.unescapeHtml(value) : value;
+}
+
+/** Decodes one layer of HTML references including CR and LF from escapeAttribute. */
+export function unescapeAttribute(value: string): string {
+	return unescapeHTML(decodeAttributeLineBreaks(value));
 }
 
 export { escapeHTML as escape, unescapeHTML as unescape };
